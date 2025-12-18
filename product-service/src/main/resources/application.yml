@@ -1,0 +1,21 @@
+server:
+  port: 8083
+
+client:
+  catalog:
+    url: http://localhost:8081
+  inventory:
+    url: http://localhost:8082
+
+spring:
+  application:
+    name: product-service
+  config:
+    import: "optional:configserver:http://localhost:8888"
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    instance-id: ${spring.application.name}:${server.port}

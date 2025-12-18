@@ -1,0 +1,376 @@
+{
+	"info": {
+		"_postman_id": "bdc46b96-7b15-4c41-bf9c-b003327df6c6",
+		"name": "GD microservices",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31688439"
+	},
+	"item": [
+		{
+			"name": "catalog service - get product by id",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8081/v1/catalog/product/by-uniqid/:uniqId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"v1",
+						"catalog",
+						"product",
+						"by-uniqid",
+						":uniqId"
+					],
+					"variable": [
+						{
+							"key": "uniqId",
+							"value": "013e320f2f2ec0cf5b3ff5418d688528"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "catalog service - get product by sku",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8081/v1/catalog/product/by-sku/:sku",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"v1",
+						"catalog",
+						"product",
+						"by-sku",
+						":sku"
+					],
+					"variable": [
+						{
+							"key": "sku",
+							"value": "pp5006380337"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "catalog service - get all products",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8081/v1/catalog/products",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"v1",
+						"catalog",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "catalog service - get all products ids",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8081/v1/catalog/products-ids",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"v1",
+						"catalog",
+						"products-ids"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "inventory service - check availability",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"uniqIds\": [\n        \"b6c0b6bea69c722939585baeac73c13d\",\n        \"013e320f2f2ec0cf5b3ff5418d688528\",\n        \"cf73bb2bd93bbd6e1bdf48d399992270\"\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8082/v1/inventory/availability",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"v1",
+						"inventory",
+						"availability"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "product service - get product by uniqid",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8083/v1/product/by-uniqid/:uniqid",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"v1",
+						"product",
+						"by-uniqid",
+						":uniqid"
+					],
+					"variable": [
+						{
+							"key": "uniqid",
+							"value": "00ca8646fba7aae09884fad7d4ab0301"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "product service - get product by sku",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8083/v1/product/by-sku/:sku",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"v1",
+						"product",
+						"by-sku",
+						":sku"
+					],
+					"variable": [
+						{
+							"key": "sku",
+							"value": "pp5007210826"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "gateway-product service - get product by uniqid",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8080/product/by-uniqid/:uniqid",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"product",
+						"by-uniqid",
+						":uniqid"
+					],
+					"variable": [
+						{
+							"key": "uniqid",
+							"value": "00d2234cf541de842d413d97215dcd37"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "gateway-product service - get product by sku",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8080/product/by-sku/:sku",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"product",
+						"by-sku",
+						":sku"
+					],
+					"variable": [
+						{
+							"key": "sku",
+							"value": "pp5007210826"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: product-service
+
+server:
+  port: 8083
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+
+client:
+  catalog:
+    url: http://localhost:8081
+    getByUniqIdUrl: /v1/catalog/product/by-uniqid/{uniqId}
+    getBySkuUrl: /v1/catalog/product/by-sku/{sku}
+  inventory:
+    url: http://localhost:8082
+    getAvailabilityUrl: /v1/inventory/availability
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
+feign:
+  circuitbreaker:
+    enabled: true
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      inventory-service-cb:
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowSize: 10
+        recordExceptions:
+          - java.io.IOException
+          - java.net.ConnectException
+          - java.util.concurrent.TimeoutException
+          - feign.RetryableException
